@@ -1,0 +1,362 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;700&family=Space+Grotesk:wght@400;500;600&display=swap");
+
+:root {
+  color-scheme: light;
+  --paper: #f8f4ed;
+  --ink: #1f1c17;
+  --muted: #6b6157;
+  --accent: #d49a3a;
+  --accent-dark: #9b6d1f;
+  --card: #ffffff;
+  --line: #e7ddd1;
+  --shadow: 0 20px 50px rgba(31, 28, 23, 0.15);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --transition: 220ms ease;
+  font-synthesis-weight: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top left, #fdf8f1 0%, #f6efe4 45%, #f2e6d5 100%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+  gap: 24px;
+  padding: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  gap: 18px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-family: "Fraunces", "Times New Roman", serif;
+  font-size: 30px;
+  letter-spacing: 0.5px;
+}
+
+.brand p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.primary {
+  background: linear-gradient(135deg, #f3bf63, #d49a3a);
+  color: #241a09;
+  box-shadow: 0 12px 20px rgba(212, 154, 58, 0.25);
+}
+
+.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(212, 154, 58, 0.3);
+}
+
+.ghost {
+  background: #f7efe3;
+  color: var(--accent-dark);
+}
+
+.note-count {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  max-height: calc(100vh - 220px);
+}
+
+.note-item {
+  width: 100%;
+  text-align: left;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  padding: 12px 14px;
+  background: #fffaf1;
+  cursor: pointer;
+  transition: border var(--transition), transform var(--transition), background var(--transition);
+  animation: fadeUp 0.35s ease both;
+}
+
+.note-item.active {
+  border-color: var(--accent);
+  background: #fff2da;
+  transform: translateY(-1px);
+}
+
+.note-item h4 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.note-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.note-item time {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  color: #8b7e72;
+}
+
+.empty-list {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 14px;
+  background: #fffbf3;
+}
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 28px 28px;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.editor::after {
+  content: "";
+  position: absolute;
+  inset: -80px 60% 0 -80px;
+  background: radial-gradient(circle, rgba(212, 154, 58, 0.2), transparent 70%);
+  pointer-events: none;
+}
+
+.editor-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 1;
+}
+
+.note-title {
+  margin: 0;
+  font-family: "Fraunces", "Times New Roman", serif;
+  font-size: 28px;
+}
+
+.note-title-input {
+  width: 100%;
+  border: none;
+  padding: 0;
+  font-family: "Fraunces", "Times New Roman", serif;
+  font-size: 28px;
+  background: transparent;
+  color: var(--ink);
+}
+
+.note-title-input:focus {
+  outline: 2px solid rgba(212, 154, 58, 0.35);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+.note-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 360px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  padding: 16px;
+  font-size: 16px;
+  line-height: 1.7;
+  resize: vertical;
+  background: #fffdf8;
+  color: var(--ink);
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  z-index: 1;
+}
+
+textarea:focus {
+  outline: 2px solid rgba(212, 154, 58, 0.35);
+  box-shadow: 0 0 0 4px rgba(212, 154, 58, 0.12);
+}
+
+.empty-state {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--line);
+  background: #fff9ef;
+  color: var(--muted);
+  z-index: 1;
+}
+
+.auth {
+  grid-template-columns: minmax(280px, 520px);
+  justify-content: center;
+}
+
+.auth-panel {
+  padding: 26px 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.auth-input {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 15px;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+}
+
+.auth-input:focus {
+  outline: 2px solid rgba(212, 154, 58, 0.35);
+  box-shadow: 0 0 0 4px rgba(212, 154, 58, 0.12);
+}
+
+.auth-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.auth-magic {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.auth-error {
+  color: #9b2c1a;
+  font-size: 13px;
+  background: #ffe7e1;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.auth-note {
+  color: #5a4a2a;
+  font-size: 13px;
+  background: #fff2da;
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.auth-footnote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sync-error {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: #9b2c1a;
+  background: #ffe7e1;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .note-list {
+    max-height: 240px;
+  }
+}
